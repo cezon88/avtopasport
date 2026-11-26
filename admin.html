@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>AvtoPasport — Admin Paneli</title>
+  <link rel="stylesheet" href="./src/css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">AP</span>
+        <div>
+          <h1 class="brand-title">Admin Paneli</h1>
+          <span class="brand-sub">Müştəri & Pro/Biznes Aktivasiyası</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="./index.html" class="chip-btn" style="text-decoration: none;">Tətbiqə qayıt</a>
+      </div>
+    </header>
+
+    <main id="admin-container" class="view-container">
+      <div class="card empty-state">Yüklənir...</div>
+    </main>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="./src/js/admin.js"></script>
+</body>
+</html>

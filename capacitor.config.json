@@ -1,0 +1,13 @@
+{
+  "appId": "az.avtopasport.app",
+  "appName": "AvtoPasport",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "iconColor": "#3b82f6"
+    }
+  }
+}

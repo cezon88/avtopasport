@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <title>AvtoPasport — Rəqəmsal Avtomobil Pasportu</title>
+  <link rel="stylesheet" href="./src/css/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-logo">AP</span>
+        <div>
+          <h1 class="brand-title">AvtoPasport</h1>
+          <span class="brand-sub">İctimai Servis Tarixçəsi</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="./index.html" class="chip-btn" style="text-decoration: none;">Öz maşının üçün yarat</a>
+      </div>
+    </header>
+
+    <main id="public-passport-container" class="view-container">
+      <div class="card empty-state">
+        <div>Pasport yüklənir...</div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./src/js/passport.js"></script>
+</body>
+</html>
