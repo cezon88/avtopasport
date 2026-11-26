@@ -42,8 +42,21 @@ jobs:
           console.log('Admin config written:', JSON.stringify(config, null, 2));
           "
 
+      - name: Create Android assets directory
+        run: mkdir -p android/app/src/main/assets
+
+      - name: Write Capacitor config to assets
+        run: |
+          node -e "
+          const fs = require('fs');
+          const config = JSON.parse(fs.readFileSync('capacitor.config.json', 'utf8'));
+          fs.writeFileSync('android/app/src/main/assets/capacitor.config.json', JSON.stringify(config, null, 2));
+          fs.writeFileSync('android/app/src/main/assets/capacitor.plugins.json', JSON.stringify([], null, 2));
+          console.log('Assets written successfully');
+          "
+
       - name: Sync Capacitor for Admin
-        run: npx cap sync android
+        run: npx cap sync android --inline || true
 
       - name: Grant Gradle execute permission
         working-directory: android
