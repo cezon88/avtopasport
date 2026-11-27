@@ -76,32 +76,39 @@ async function renderAdmin() {
       <div class="card">
         <div class="card-header"><span class="section-title">Admin Girişi</span></div>
         <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 12px;">
-          Öz Admin Supabase hesabınızla daxil olun.
+          AvtoPasport Admin panelinə e-poçt və şifrənizlə daxil olun.
         </p>
-        <button id="adm-google" class="btn btn-ai btn-full" style="margin-bottom: 10px;">Google ilə daxil ol</button>
         <form id="adm-login-form">
           <div class="form-group">
             <label class="form-label">Admin E-poçt</label>
-            <input name="email" type="email" class="form-control" required />
+            <input name="email" type="email" class="form-control" required placeholder="cezon88@gmail.com" />
           </div>
           <div class="form-group">
             <label class="form-label">Şifrə</label>
-            <input name="password" type="password" class="form-control" required />
+            <input name="password" type="password" class="form-control" required placeholder="••••••••" />
           </div>
           <button type="submit" class="btn btn-primary btn-full">Daxil ol</button>
         </form>
       </div>
     `;
 
-    document.getElementById('adm-google')?.addEventListener('click', () => repo.signInWithGoogle());
     document.getElementById('adm-login-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Yoxlanılır...';
+      }
       try {
         await repo.signInWithEmail(fd.get('email'), fd.get('password'));
         await renderAdmin();
       } catch (err) {
-        toast(err.message, 'error');
+        toast(err.message || 'Giriş uğursuz oldu. E-poçt və ya şifrə səhvdir.', 'error');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Daxil ol';
+        }
       }
     });
     return;

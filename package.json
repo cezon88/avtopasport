@@ -6,7 +6,9 @@
   "scripts": {
     "build": "node scripts/build-www.mjs",
     "cap:sync": "npm run build && npx cap sync android",
-    "cap:open": "npx cap open android"
+    "cap:open": "npx cap open android",
+    "electron:start": "electron .",
+    "electron:build": "electron-builder --win portable --dir"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.0",
@@ -14,6 +16,29 @@
     "@capacitor/local-notifications": "^6.1.0"
   },
   "devDependencies": {
-    "@capacitor/cli": "^6.2.0"
+    "@capacitor/cli": "^6.2.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "main": "main-electron.js",
+  "build": {
+    "appId": "az.avtopasport.desktop",
+    "productName": "AvtoPasport",
+    "directories": {
+      "output": "dist-electron"
+    },
+    "files": [
+      "**/*",
+      "!android/**",
+      "!dist-electron/**",
+      "!node_modules/**",
+      "node_modules/@supabase/**",
+      "node_modules/@capacitor/**"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ]
+    }
   }
 }
